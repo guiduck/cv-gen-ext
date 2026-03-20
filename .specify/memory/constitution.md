@@ -1,50 +1,111 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+Version change: template -> 1.0.0
+Modified principles:
+- [PRINCIPLE_1_NAME] -> I. KISS and Clean Code First
+- [PRINCIPLE_2_NAME] -> II. Functional Style and Early Returns
+- [PRINCIPLE_3_NAME] -> III. Simple UX and Responsive Layouts
+- [PRINCIPLE_4_NAME] -> IV. Minimal Dependencies and Locked Stack
+- [PRINCIPLE_5_NAME] -> V. No Automated Testing
+Added sections:
+- Product Constraints
+- Workflow and Review Rules
+Removed sections:
+- None
+Templates requiring updates:
+- ✅ /home/guiduck/cv-extension/.specify/templates/plan-template.md
+- ✅ /home/guiduck/cv-extension/.specify/templates/spec-template.md
+- ✅ /home/guiduck/cv-extension/.specify/templates/tasks-template.md
+- ✅ /home/guiduck/cv-extension/.cursor/commands/speckit.plan.md
+- ✅ /home/guiduck/cv-extension/.cursor/commands/speckit.specify.md
+- ✅ /home/guiduck/cv-extension/.cursor/commands/speckit.tasks.md
+- ✅ /home/guiduck/cv-extension/.cursor/commands/speckit.implement.md
+- ✅ /home/guiduck/cv-extension/README.md
+Follow-up TODOs:
+- Tailwind is not yet declared in the current package manifests; once added, its version MUST be sourced from package.json and treated as authoritative.
+-->
+# CV Copilot Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. KISS and Clean Code First
+All implementation MUST default to the simplest approach that satisfies the current
+requirement. Code MUST stay small, readable, and easy to change. Abstractions,
+indirection, and premature generalization MUST be rejected unless a current use case
+cannot be solved cleanly without them. File structure, naming, and control flow MUST
+optimize for comprehension over cleverness.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Functional Style and Early Returns
+Code SHOULD prefer functional patterns such as pure helpers, explicit inputs and
+outputs, small composable functions, and minimal shared mutable state. Early return
+patterns MUST be used whenever they reduce nesting and make failure paths clearer.
+Branches, guards, and validation flows MUST be written so the happy path is obvious.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Simple UX and Responsive Layouts
+User experience MUST stay simple, direct, and low-friction. Interfaces MUST prioritize
+clarity, fast comprehension, and responsive behavior across common desktop and laptop
+viewports, with mobile-friendly layouts whenever a view can reasonably shrink. UI work
+MUST avoid decorative complexity that does not improve task completion.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Minimal Dependencies and Locked Stack
+The project MUST minimize dependencies and add new packages only when there is clear,
+current value that cannot be achieved reasonably with the existing stack. The approved
+core stack is `Plasmo`, `Fastify`, `React`, and `Tailwind`, with actual versions
+defined by the relevant `package.json` files. New implementation plans, specs, and code
+MUST not substitute alternative frontend or backend frameworks without an explicit
+constitution amendment.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. No Automated Testing
+Automated tests of any kind are prohibited for this project. This includes unit tests,
+integration tests, end-to-end tests, snapshot tests, and any generated test harnesses.
+This rule supersedes all default framework guidance, template suggestions, and agent
+prompts that would normally recommend or create tests. Validation MUST instead rely on
+clear acceptance criteria, manual verification steps, and focused runtime checks during
+development.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Product Constraints
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- The repository MUST remain organized as a root workspace with `web` for the extension
+  and `api` for the backend unless an explicit architecture change is approved.
+- The browser extension frontend MUST use `Plasmo` and `React`.
+- The backend MUST use `Fastify`.
+- Styling work MUST use the `Tailwind` version declared in `package.json` once Tailwind
+  is added to the repository.
+- Dependency count, bundle size, and configuration surface SHOULD be kept as small as
+  practical.
+- Documentation and planning artifacts MUST describe manual validation instead of test
+  suites.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Workflow and Review Rules
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- Every spec, plan, task list, and implementation review MUST check for constitution
+  compliance before adding complexity.
+- Reviews MUST reject unnecessary dependencies, nested control flow that could be
+  simplified with early returns, and UX choices that create avoidable friction.
+- Generated tasks MUST describe manual validation and acceptance checks instead of test
+  implementation.
+- If a requirement appears to need a different framework, a larger dependency surface,
+  or an automated testing workflow, the correct action is to amend the constitution or
+  simplify the requirement rather than bypass this document.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution is the highest-priority project guidance and overrides conflicting
+instructions in templates, commands, checklists, and generated plans. Amendments MUST
+be explicit, documented, and propagated to dependent artifacts in the same change.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+Versioning policy:
+
+- MAJOR: Removes or materially redefines a core principle or governance rule.
+- MINOR: Adds a new principle or materially expands project constraints.
+- PATCH: Clarifies wording without changing project obligations.
+
+Compliance review expectations:
+
+- Every planning artifact MUST confirm the approved stack, the no-testing rule, and the
+  simplicity-first requirement.
+- Every implementation review MUST verify KISS, early returns where appropriate,
+  responsive UX intent, and minimal dependency usage.
+- Any exception MUST be documented with rationale before work proceeds.
+
+**Version**: 1.0.0 | **Ratified**: 2026-03-18 | **Last Amended**: 2026-03-18

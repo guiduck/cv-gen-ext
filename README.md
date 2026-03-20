@@ -12,6 +12,20 @@ That split matches the product architecture:
 - the extension runs in the browser, interacts with forms, and provides the user UI
 - the API owns AI calls, CV parsing, profile normalization, storage, and resume generation
 
+## Engineering constraints
+
+This repository follows a few non-negotiable implementation rules:
+
+- keep the product and code simple
+- prefer clean code, functional composition, and early returns
+- design UI flows to be simple and responsive
+- keep dependencies minimal
+- use `Plasmo`, `Fastify`, `React`, and the `Tailwind` version declared in `package.json`
+- do not add automated tests; use manual validation steps instead
+
+Note: `Tailwind` is not yet declared in the current package manifests. When it is added,
+the declared package version becomes the source of truth for this repo.
+
 ## Why this stack
 
 ### `Plasmo` for the extension
